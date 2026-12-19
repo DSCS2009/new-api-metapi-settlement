@@ -87,7 +87,7 @@ func LogTaskConsumption(c *gin.Context, info *relaycommon.RelayInfo, task *model
 		ModelName: info.OriginModelName,
 		TokenName: tokenName,
 		Quota:     info.PriceData.Quota,
-		Content:   logContent,
+		Content:   attachRouteCost(c, other, logContent),
 		TokenId:   info.TokenId,
 		Group:     info.UsingGroup,
 		Other:     other,

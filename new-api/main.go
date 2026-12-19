@@ -64,6 +64,9 @@ func main() {
 		return
 	}
 
+	if err := service.StartRouteCosts(); err != nil {
+		log.Fatal(err)
+	}
 	common.SysLog(common.LogText("New API %s started", common.Version))
 	if os.Getenv("GIN_MODE") != "debug" {
 		gin.SetMode(gin.ReleaseMode)
@@ -221,6 +224,7 @@ func main() {
 	// This will cause SSE not to work!!!
 	//server.Use(gzip.Gzip(gzip.DefaultCompression))
 	server.Use(middleware.RequestId())
+	server.Use(func(c *gin.Context) { defer service.CloseRouteCosts(c); c.Next() })
 	server.Use(middleware.Version())
 	server.Use(middleware.I18n())
 	middleware.SetUpLogger(server)

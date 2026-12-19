@@ -494,6 +494,9 @@ func RelayTaskSubmit(c *gin.Context, info *relaycommon.RelayInfo) (*TaskSubmitRe
 		}
 	}
 
+	if parsed.Immediate == nil || parsed.Immediate.Status != model.TaskStatusFailure {
+		finalQuota = service.RouteQuota(c, finalQuota)
+	}
 	info.PriceData.Quota = finalQuota
 
 	return &TaskSubmitResult{

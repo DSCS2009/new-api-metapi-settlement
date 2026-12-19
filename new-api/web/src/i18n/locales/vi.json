@@ -1,5 +1,7 @@
 {
   "translation": {
+    "Estimate (zero cost)": "Ước tính (chi phí bằng 0)",
+    "Estimate (cost unavailable)": "Ước tính (thiếu chi phí)",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

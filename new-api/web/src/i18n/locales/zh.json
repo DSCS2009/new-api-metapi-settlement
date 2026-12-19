@@ -1,5 +1,7 @@
 {
   "translation": {
+    "Estimate (zero cost)": "估价（费用为零）",
+    "Estimate (cost unavailable)": "估价（费用缺失）",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

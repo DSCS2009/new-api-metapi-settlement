@@ -200,6 +200,8 @@ export type RequestPluginAdminStep = {
 }
 
 export interface LogOtherData {
+  settlement_source?: 'metapi' | 'fallback_zero' | 'fallback_missing'
+  metapi_cost_micros?: number
   admin_info?: {
     request_policy?: PolicyEvent[]
     request_plugins?: RequestPluginAdminStep[]

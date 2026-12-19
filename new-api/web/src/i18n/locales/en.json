@@ -1,5 +1,7 @@
 {
   "translation": {
+    "Estimate (zero cost)": "Estimate (zero cost)",
+    "Estimate (cost unavailable)": "Estimate (cost unavailable)",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

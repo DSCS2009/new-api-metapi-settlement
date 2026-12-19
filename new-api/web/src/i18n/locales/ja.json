@@ -1,5 +1,7 @@
 {
   "translation": {
+    "Estimate (zero cost)": "見積り（費用ゼロ）",
+    "Estimate (cost unavailable)": "見積り（費用不明）",
     "360": "360",
     "1000": "1000",
     "10000": "10000",

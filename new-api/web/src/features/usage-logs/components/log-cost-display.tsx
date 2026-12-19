@@ -81,7 +81,8 @@ function ToolSurchargeMarker() {
 export function LogCostDisplay(props: LogCostDisplayProps) {
   const { t } = useTranslation()
   const isSubscription = props.other?.billing_source === 'subscription'
-  const showToolSurcharge = hasToolSurcharge(props.other)
+  const settlement = props.other?.settlement_source
+  const showToolSurcharge = !settlement && hasToolSurcharge(props.other)
   const quota = isSubscription
     ? (props.other?.subscription_consumed ?? props.quota)
     : props.quota
@@ -134,6 +135,15 @@ export function LogCostDisplay(props: LogCostDisplayProps) {
           ) : null}
           <span className='whitespace-nowrap'>{formatLogQuota(quota)}</span>
         </StatusBadge>
+        {settlement === 'metapi' ? (
+          <span className='text-muted-foreground text-xs'>Metapi</span>
+        ) : settlement ? (
+          <Badge variant='warning'>
+            {settlement === 'fallback_zero'
+              ? t('Estimate (zero cost)')
+              : t('Estimate (cost unavailable)')}
+          </Badge>
+        ) : null}
         {showToolSurcharge ? <ToolSurchargeMarker /> : null}
       </div>
     </TooltipProvider>
